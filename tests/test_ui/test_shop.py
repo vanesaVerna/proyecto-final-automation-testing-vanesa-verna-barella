@@ -21,7 +21,7 @@ def test_agregar_producto_al_carrito(driver):
 
     inventory_page.add_first_product_to_cart()
 
-    assert inventory_page.get_cart_badge_count() == "1", "El contador del carrito no se actualizó."
+    assert inventory_page.get_cart_badge_count() == "1", "Contador de carrito no se actualizó."
 
 def test_flujo_checkout_completo(driver):
     login_page = LoginPage(driver)
@@ -34,9 +34,9 @@ def test_flujo_checkout_completo(driver):
     
     driver.find_element(By.ID, "checkout").click()
     
-    driver.find_element(By.ID, "first-name").send_keys("Marcelo")
-    driver.find_element(By.ID, "last-name").send_keys("Wolf")
-    driver.find_element(By.ID, "postal-code").send_keys("1828")
+    driver.find_element(By.ID, "first-name").send_keys("Vanesa")
+    driver.find_element(By.ID, "last-name").send_keys("Verna Barella")
+    driver.find_element(By.ID, "postal-code").send_keys("1408")
     driver.find_element(By.ID, "continue").click()
     
     assert "checkout-step-two.html" in driver.current_url, "No se completó el flujo hacia el checkout."

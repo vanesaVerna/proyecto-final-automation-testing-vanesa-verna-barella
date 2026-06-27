@@ -2,7 +2,7 @@ import pytest
 from pages.login_page import LoginPage
 
 def test_login_exitoso(driver):
-    """Caso de Prueba 1: Verificar el login correcto con un usuario estándar."""
+    """Caso de Prueba 1: LOGIN CON Usuario estándar."""
     login_page = LoginPage(driver)
     
     # 1. Navegar a la página
@@ -15,7 +15,7 @@ def test_login_exitoso(driver):
     assert "inventory.html" in driver.current_url, "No se redireccionó a la página de inventario tras el login."
 
 def test_login_credenciales_invalidas(driver):
-    """Caso de Prueba 2 (Escenario Negativo): Verificar el manejo de error con credenciales incorrectas."""
+    """Caso de Prueba 2: Credenciales incorrectas."""
     login_page = LoginPage(driver)
     
     # 1. Navegar a la página
@@ -24,7 +24,7 @@ def test_login_credenciales_invalidas(driver):
     # 2. Intentar iniciar sesión con datos inválidos
     login_page.login_with_credentials("usuario_invalido", "clave_falsa")
     
-    # 3. Validación (Assertion): Comprobar que aparezca el cartel de error esperado
+    # 3. Validación (Assertion): Cartel de error esperado
     mensaje_error = login_page.get_error_message()
     assert "Username and password do not match any user in this service" in mensaje_error, \
         f"El mensaje de error no es el esperado. Se obtuvo: {mensaje_error}"

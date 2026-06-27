@@ -6,7 +6,7 @@ BASE_URL = "https://reqres.in/api"
 
 @responses.activate
 def test_get_users_list():
-    """Caso de Prueba API 1: Método GET - código 200."""
+    """Caso de Prueba API Método GET - código 200."""
     responses.add(
         responses.GET,
         f"{BASE_URL}/users?page=2",
@@ -34,7 +34,7 @@ def test_create_user_post():
         "job": "QA Analyst & QA Automation"
     }
     
-    # Configuramos la respuesta simulada del POST
+    # Respuesta simulada del POST
     responses.add(
         responses.POST,
         f"{BASE_URL}/users",
@@ -44,7 +44,7 @@ def test_create_user_post():
     
     response = requests.post(f"{BASE_URL}/users", json=payload)
     
-    # 1. Validar código de estado HTTP 201 (Created)
+    # 1. Código de estado HTTP 201 (Created)
     assert response.status_code == 201, f"Se esperaba 201 pero se obtuvo {response.status_code}"
     
     # 2. Validar que los datos enviados coincidan con la respuesta
@@ -57,7 +57,7 @@ def test_create_user_post():
 @responses.activate
 def test_delete_user():
     """Caso de Prueba API 3: Método DELETE - Eliminar un usuario simulando código 204."""
-    # Configuramos la respuesta simulada del DELETE (No devuelve contenido)
+    # Respuesta simulada del DELETE (No devuelve contenido)
     responses.add(
         responses.DELETE,
         f"{BASE_URL}/users/2",
@@ -66,5 +66,5 @@ def test_delete_user():
     
     response = requests.delete(f"{BASE_URL}/users/2")
     
-    # 1. Validar código de estado HTTP 204 (No Content)
+    # 1. Código de estado HTTP 204 (No Content)
     assert response.status_code == 204, f"Se esperaba 204 pero se obtuvo {response.status_code}"

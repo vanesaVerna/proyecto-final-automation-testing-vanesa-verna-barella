@@ -11,13 +11,13 @@ class InventoryPage(BasePage):
         super().__init__(driver)
 
     def add_first_product_to_cart(self):
-        """Agrega el primer producto (la mochila) al carrito"""
+        """Agrega 1 producto al carrito"""
         self.click_element(self.FIRST_PRODUCT_ADD_BUTTON)
 
     def get_cart_badge_count(self):
-        """Devuelve el número de productos que muestra el ícono del carrito"""
+        """Muestra el número de productos que muestra el ícono del carrito"""
         return self.get_text(self.CART_BADGE)
 
     def go_to_cart(self):
-        """Hace clic en el ícono del carrito para ir a ver la orden"""
+        """Hace clic en el carrito para ver la orden"""
         self.click_element(self.CART_LINK)
